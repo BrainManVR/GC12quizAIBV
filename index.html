@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIBV EPA Presentation Myth-Buster</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+        }
+
+        .perspective {
+            perspective: 1200px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .card-flipped {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: 1.25rem;
+            padding: 1.75rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .card-front {
+            background-color: white;
+            border: 2px solid #3b82f6; /* Blue border representing learning/presentation theme */
+        }
+
+        .card-front:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.1), 0 10px 10px -5px rgba(59, 130, 246, 0.04);
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+            color: white;
+        }
+
+        .bg-true { 
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%); 
+        } /* Emerald Gradient */
+        .bg-false { 
+            background: linear-gradient(135deg, #dc2626 0%, #ef4444 100%); 
+        } /* Red Gradient */
+
+        .card-text {
+            word-wrap: break-word;
+            text-align: center;
+            padding: 1ch; /* Letter 'a' equivalent perimeter spacing */
+            font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+            line-height: 1.5;
+        }
+
+        /* Prevent highlighting elements on quick taps */
+        .card-inner {
+            user-select: none;
+            -webkit-user-select: none;
+        }
+    </style>
+</head>
+<body class="p-6 md:p-12 min-h-screen flex flex-col justify-between">
+    
+    <div class="max-w-6xl mx-auto w-full flex-grow flex flex-col justify-center">
+        <header class="text-center mb-10">
+            <div class="inline-block bg-blue-100 text-blue-800 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-3">
+                EPA Prep Challenge
+            </div>
+            <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">
+                AIBV Presentation Myth-Buster
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 font-medium max-w-2xl mx-auto">
+                Group Coaching 11: Flip the statements to separate the ultimate EPA strategies from the myths!
+            </p>
+        </header>
+
+        <div id="game-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto w-full">
+            <!-- Cards are injected dynamically here -->
+        </div>
+
+        <footer class="mt-12 text-center">
+            <div class="inline-block bg-white/80 backdrop-blur-sm px-6 py-3 rounded-full shadow-sm border border-slate-200">
+                <p class="text-slate-600 font-medium text-sm">
+                    💡 <span class="font-semibold text-blue-600">Click a card</span> to flip and reveal the truth. Click again to return to the statement.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                q: "You should just repeat your entire project proposal word-for-word in your presentation.",
+                a: "False",
+                explanation: "The presentation is your chance to shine and tell the 'story' of your project. Highlighting impact and strategy is far more effective than reading document text!"
+            },
+            {
+                q: "You should focus on your own role and contributions in the project proposal and presentation.",
+                a: "True",
+                explanation: "Spot on! Assessors are grading you on your specific actions, leadership, and decision-making—not just what the team did."
+            },
+            {
+                q: "It's okay to use jargon and technical terms that might not be universally understood in your presentation.",
+                a: "False",
+                explanation: "Avoid excessive jargon! Your presentation should be accessible, clear, and structured for an assessor who might not know your specific systems inside out."
+            },
+            {
+                q: "You have 30 minutes for your presentation, and 15 minutes for questioning.",
+                a: "False",
+                explanation: "It's actually the other way around! You have 15 minutes for your presentation, followed by a 30-minute Q&A session."
+            }
+        ];
+
+        const grid = document.getElementById('game-grid');
+
+        questions.forEach((item, index) => {
+            const cardWrapper = document.createElement('div');
+            cardWrapper.className = 'perspective h-64 md:h-72 w-full';
+            
+            const inner = document.createElement('div');
+            inner.className = 'card-inner';
+            inner.setAttribute('role', 'button');
+            inner.setAttribute('aria-label', `Statement ${index + 1}`);
+            inner.onclick = () => inner.classList.toggle('card-flipped');
+
+            // Front side
+            const front = document.createElement('div');
+            front.className = 'card-front';
+            front.innerHTML = `
+                <div class="bg-blue-100 text-blue-700 px-3.5 py-1 rounded-full text-xs font-bold mb-4 uppercase tracking-widest">
+                    Statement ${index + 1}
+                </div>
+                <p class="card-text text-slate-800 font-bold leading-relaxed">${item.q}</p>
+            `;
+
+            const back = document.createElement('div');
+            const isTrue = item.a === "True";
+            back.className = `card-back ${isTrue ? 'bg-true' : 'bg-false'}`;
+            back.innerHTML = `
+                <div class="bg-white/20 px-3.5 py-1 rounded-full text-xs font-bold mb-3 tracking-widest uppercase">
+                    THE VERDICT
+                </div>
+                <span class="text-3xl font-black mb-3 drop-shadow-md tracking-wider">
+                    ${item.a.toUpperCase()}!
+                </span>
+                <p class="card-text text-white/95 text-xs md:text-sm font-medium leading-relaxed max-w-xs">
+                    ${item.explanation}
+                </p>
+            `;
+
+            inner.appendChild(front);
+            inner.appendChild(back);
+            cardWrapper.appendChild(inner);
+            grid.appendChild(cardWrapper);
+        });
+    </script>
+</body>
+</html>
